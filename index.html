@@ -51,18 +51,17 @@ footer { margin-top:3rem; color:var(--muted); font-size:0.8rem; border-top:1px s
 <div class="blurb">
 <p style="margin-top:0">LILAC is a convolutional 24 kHz speech codec at 9.375 Hz and 0.75 kb/s.
 Its encoder transmits quantized coordinates of a bijective transform. Its
-decoder predicts the discarded coordinates and then inverts the transform, so
-re-encoding the decoded audio returns the same codes and a second decode
-returns the same waveform.</p>
-<p>This page has (1) single-pass reconstructions from LILAC and four published
-codecs, and (2) the output after K = 1, 10 and 100 decode&rarr;re-encode
-cycles.</p>
-<p style="margin-bottom:0">Cycles run in memory on 32-bit float audio, and each file is the 16-bit
-rendering of the K-th decode. LILAC's three files are byte-identical for every
-clip. The 16-bit files are for listening: as the paper reports, 16-bit export
-changes the codes, so re-encoding these files does not reproduce them. The
-released code's <code>--cycles</code> option runs the cycles in float and reports
-whether the codes match.</p>
+decoder predicts the discarded coordinates and then inverts the transform.
+In exact arithmetic, re-encoding the full decoded waveform recovers the
+same codes, so decoding again reproduces that waveform.</p>
+<p>The released fp32 codec recovered every code across all 1,620 evaluation
+streams, but a separate stress test found counterexamples.</p>
+<p>Compare LILAC and four other codecs after 1, 10 and 100 encode&rarr;decode cycles.
+For each of the eight clips below, LILAC's three audio files are
+byte-identical.</p>
+<p style="margin-bottom:0">Cycles run in memory on 32-bit float audio.
+The 16-bit files are for listening. Re-encoding them can change the codes.
+Use <code>--cycles</code> to check code recovery before export.</p>
 </div>
 
 <h2>Codec comparison</h2>
